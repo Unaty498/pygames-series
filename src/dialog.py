@@ -13,7 +13,9 @@ class DialogBox:
         self.Y_POSITION = pygame.display.get_surface().get_height() - self.box.get_height()
         self.X_POSITION = pygame.display.get_surface().get_width() - self.box.get_width()
 
-    def execute(self, dialog=[]):
+    def execute(self, dialog=None):
+        if dialog is None:
+            dialog = []
         if self.reading:
             self.next_text()
         else:

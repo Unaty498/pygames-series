@@ -1,4 +1,5 @@
 import pygame
+from typing import List
 
 from src.animation import AnimateSprite
 
@@ -65,7 +66,7 @@ class NPC(Entity):
         super().__init__(name, 0, 0)
         self.path_points_count = path_points_count
         self.dialog = dialog
-        self.points: list[pygame.Vector2] = []
+        self.points: List[pygame.Vector2] = []
         self.name = name
         self.current_point = 0
 

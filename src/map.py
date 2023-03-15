@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import pygame
 import pyscroll
 import pytmx
+from typing import List, Dict
 
 from src.entities import NPC
 
@@ -18,17 +19,17 @@ class Portal:
 @dataclass
 class Map:
     name: str
-    walls: list[pygame.Rect]
+    walls: List[pygame.Rect]
     group: pyscroll.PyscrollGroup
     tmx_data: pytmx.TiledMap
-    portals: list[Portal]
-    npcs: list[NPC]
+    portals: List[Portal]
+    npcs: List[NPC]
 
 
 class MapManager:
 
     def __init__(self, screen, player):
-        self.maps: dict[Map] = {}  # 'house' -> Map('house', walls, group, tmx_data, portals)
+        self.maps: Dict[Map] = {}  # 'house' -> Map('house', walls, group, tmx_data, portals)
         self.screen = screen
         self.player = player
         self.current_map = 'world'
@@ -48,7 +49,7 @@ class MapManager:
 
     def check_npc_collisions(self, dialog_box):
         for sprite in self.get_group().sprites():
-            if sprite.feet.colliderect(self.player.rect) and type(sprite) is NPC:
+            if sprite.rect.colliderect(self.player.rect) and isinstance(sprite, NPC):
                 dialog_box.execute(sprite.dialog)
 
     def check_collisions(self):
@@ -65,13 +66,13 @@ class MapManager:
 
         # Collisions
         for sprite in self.get_group().sprites():
-            if type(sprite) is NPC:
-                if sprite.feet.colliderect(self.player.rect):
+            if isinstance(sprite, NPC):
+                if sprite.rect.colliderect(self.player.rect):
                     sprite.speed = 0
                 else:
                     sprite.speed = 0.50
 
-            if sprite.feet.collidelist(self.get_walls()) > -1:
+            if sprite.rect.collidelist(self.get_walls()) > -1:
                 sprite.move_back()
 
     def teleport_player(self, name):
@@ -80,8 +81,12 @@ class MapManager:
         self.player.position[1] = point.y
         self.player.save_location()
 
-    def register_map(self, name, portals=[], npcs=[]):
+    def register_map(self, name, portals=None, npcs=None):
         # Change map
+        if npcs is None:
+            npcs = []
+        if portals is None:
+            portals = []
         tmx_data = pytmx.util_pygame.load_pygame(f'../map/{name}.tmx')
         map_data = pyscroll.data.TiledMapData(tmx_data)
         map_layer = pyscroll.orthographic.BufferedRenderer(map_data, self.screen.get_size())
