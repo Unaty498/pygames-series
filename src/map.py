@@ -59,7 +59,8 @@ class MapManager:
                 point = self.get_object(portal.origin_point)
                 rect = pygame.Rect(point.x, point.y, point.width, point.height)
 
-                if self.player.feet.colliderect(rect):
+                if self.player.feet.colliderect(rect) and self.player.cooldown == 0:
+                    self.player.cooldown = 40
                     copy_portal = portal
                     self.current_map = portal.target_world
                     self.teleport_player(copy_portal.teleport_point)
@@ -72,7 +73,7 @@ class MapManager:
                 else:
                     sprite.speed = 0.50
 
-            if sprite.rect.collidelist(self.get_walls()) > -1:
+            if sprite.feet.collidelist(self.get_walls()) > -1:
                 sprite.move_back()
 
     def teleport_player(self, name):

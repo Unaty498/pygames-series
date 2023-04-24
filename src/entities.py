@@ -21,7 +21,7 @@ class Entity(AnimateSprite):
         self.rect = self.image.get_rect()
         self.position = pygame.Vector2(x, y)
         self.current_movement = pygame.Vector2(0, 0)
-        self.feet = pygame.Rect(0, 0, self.rect.width * 0.5, 12)
+        self.feet = pygame.Rect(0, 0, self.rect.width * 0.3, self.rect.height * 0.3)
         self.old_position = pygame.Vector2(self.position.x, self.position.y)
 
     def save_location(self): self.old_position = pygame.Vector2(self.position.x, self.position.y)
@@ -59,6 +59,7 @@ class Player(Entity):
 
     def __init__(self):
         super().__init__('player', 0, 0)
+        self.cooldown = 0
 
 
 class NPC(Entity):

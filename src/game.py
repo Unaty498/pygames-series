@@ -44,6 +44,8 @@ class Game:
         while self.running:
 
             self.player.save_location()
+            if self.player.cooldown > 0:
+                self.player.cooldown -= 1
             self.handle_input()
             self.update()
             self.map_manager.draw()

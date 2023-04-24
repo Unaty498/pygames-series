@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.5" tiledversion="1.7.2" orientation="orthogonal" renderorder="right-down" width="50" height="50" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="47">
+<map version="1.10" tiledversion="1.10.0" orientation="orthogonal" renderorder="right-down" width="50" height="50" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="47">
  <tileset firstgid="1" source="nature.tsx"/>
  <tileset firstgid="721" source="house.tsx"/>
  <layer id="1" name="background" width="50" height="50">
@@ -363,7 +363,7 @@
   <object id="36" type="collision" x="505" y="448" width="81.25" height="36.75"/>
   <object id="37" type="collision" x="359.25" y="207.75" width="101" height="39.5"/>
   <object id="38" name="enter_house1" x="522.182" y="465.091" width="15.4545" height="26.1818"/>
-  <object id="39" name="exit_house1" x="511.455" y="480.909">
+  <object id="39" name="exit_house1" x="522.205" y="491.409">
    <point/>
   </object>
   <object id="42" name="robin_path1" x="352" y="448" width="16" height="15.75"/>

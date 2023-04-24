@@ -9,6 +9,7 @@ class AnimateSprite(pygame.sprite.Sprite):
         self.current_animation = 'down'
         self.animation_index = 0
         self.clock = 0
+        self.image = None
         self.images = {
             'down': self.get_images(0),
             'left': self.get_images(32),
